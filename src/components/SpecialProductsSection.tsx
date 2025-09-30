@@ -4,20 +4,18 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useProducts } from '@/hooks/use-Products';
 import { Badge } from './ui/badge';
-import { products } from './ProductsForShow';
-
 
 const SpecialProductsSection: React.FC = () => {
-    const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey: ['products'],
     queryFn: useProducts,
   });
 
   const sortedRating = data?.sort((a, b) => a.price - b.price).slice(0, 8);
 
-    if (isLoading) return <p>در حال بارگذاری...</p>;
-    if (isError) return <p>خطا در دریافت محصولات</p>;
-    
+  if (isLoading) return <p>در حال بارگذاری...</p>;
+  if (isError) return <p>خطا در دریافت محصولات</p>;
+
   return (
     <section className="mt-14 flex flex-col justify-center items-center">
       <div className="flex flex-row justify-between content-between w-11/12">
@@ -37,7 +35,6 @@ const SpecialProductsSection: React.FC = () => {
       </div>
     </section>
   );
-
 };
 
 export default SpecialProductsSection;

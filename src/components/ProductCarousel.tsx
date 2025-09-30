@@ -1,14 +1,12 @@
-import { useQuery } from '@tanstack/react-query';
 import { useProducts } from '@/hooks/use-Products';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination, Autoplay } from 'swiper/modules';
+import { formatDate } from '@/lib/utils';
+import { useQuery } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
-import { products } from './ProductsForShow';
-import { Link } from 'react-router-dom';
-import { formatDate } from '@/lib/utils';
-
+import { Pagination } from 'swiper/modules';
+import { Swiper, SwiperSlide } from 'swiper/react';
 
 const ProductCarousel = () => {
   const { data, isLoading, isError } = useQuery({
@@ -16,9 +14,7 @@ const ProductCarousel = () => {
     queryFn: useProducts,
   });
 
-    const sortedRating = data?.sort((a, b) => b.rating - a.rating).slice(0, 8);
-    
-  console.log('products',products)
+  const sortedRating = data?.sort((a, b) => b.rating - a.rating).slice(0, 8);
 
   if (isLoading) return <p className="text-center py-6">در حال بارگذاری...</p>;
   if (isError) return <p className="text-center py-6 text-red-500">خطا در دریافت محصولات</p>;
@@ -96,7 +92,9 @@ const ProductCarousel = () => {
                         <p>زمان به روز رسانی:{formatDate(p.updatedAt)}</p>
                       </div>
                     </div>
-                    <p className="text-xs leading-5 mt-2 text-gray-600 dark:text-neutral-300">{p.description}</p>
+                    <p className="text-xs leading-5 mt-2 text-gray-600 dark:text-neutral-300">
+                      {p.description}
+                    </p>
                   </div>
                 </div>
               </div>

@@ -1,19 +1,25 @@
-import { axiosInstance } from "@/lib/utils";
-import { useMutation } from "@tanstack/react-query";
+import { axiosInstance } from '@/lib/utils';
+import { useMutation } from '@tanstack/react-query';
+import type { AxiosError } from 'axios';
 
- const createReview = useMutation({
-    mutationFn: async ({ rating, comment }) => {
+interface ReviewData {
+  rating: number;
+  comment: string;
+}
+
+export const useCreateProductReview = (productId: string) => {
+  const createReview = useMutation<any, AxiosError, ReviewData>({
+    mutationFn: async (data) => {
       try {
-        const res = await axiosInstance.post(`/products/${product._id}/reviews`, {
-          rating,
-          comment,
-        });
+        const res = await axiosInstance.post(`/products/${productId}/reviews`, data);
         return res.data;
       } catch (error) {
-        console.error('Error sending review:', error.response || error.message);
-        throw error;
+        const axiosError = error as AxiosError;
+        console.error('Error sending review:', axiosError.response || axiosError.message);
+        throw axiosError;
       }
     },
   });
-export default createReview;
 
+  return createReview;
+};
